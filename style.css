@@ -1,0 +1,949 @@
+/* ==========================================================================
+   Smriti Sreeram — Minimalist Academic Homepage (Soft Pastel Edition)
+   Visually aligned with smritisreeram.github.io project pages:
+   Google Sans (headings) · Noto Sans (body) · Monospace (metrics/badges)
+   ========================================================================== */
+
+:root {
+  --bg: #fafbfd;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --code-bg: #f1f5f9;
+  --border: #e5e9f2;
+  --border-strong: #cbd5e1;
+
+  --text-heading: #0f172a;
+  --text-body: #24292f;
+  --text-muted: #475569;
+  --text-subtle: #64748b;
+
+  /* Harmonious academic pastel palette */
+  --teal-ink: #0f766e;
+  --teal-bg: #eaf9f6;
+  --teal-border: #a7e3d8;
+
+  --lavender-ink: #5b3fa6;
+  --lavender-bg: #f3effd;
+  --lavender-border: #d7caf8;
+
+  --sky-ink: #1d5fa3;
+  --sky-bg: #ebf4ff;
+  --sky-border: #bedbfa;
+
+  --rose-ink: #a33b5c;
+  --rose-bg: #fdf0f4;
+  --rose-border: #f4cad8;
+
+  --peach-ink: #9c5711;
+  --peach-bg: #fef5e7;
+  --peach-border: #f5d6a6;
+
+  --link-blue: #1868b7;
+  --link-blue-hover: #0f4c81;
+
+  --font-heading: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+  --max-width: 880px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px -10px rgba(15, 23, 42, 0.09);
+}
+
+/* Base reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(167, 227, 216, 0.22) 0%, transparent 38%),
+    radial-gradient(circle at 88% 4%, rgba(215, 202, 248, 0.24) 0%, transparent 40%);
+  background-repeat: no-repeat;
+  color: var(--text-body);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  line-height: 1.68;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--link-blue);
+  text-decoration: none;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+a:hover {
+  color: var(--link-blue-hover);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--teal-ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.87em;
+  color: var(--text-heading);
+  background-color: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+strong {
+  color: var(--text-heading);
+  font-weight: 600;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Accessibility skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 8px 14px;
+  background: var(--text-heading);
+  color: #ffffff;
+  font-size: 0.875rem;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 12px;
+  text-decoration: none;
+}
+
+.print-only-url {
+  display: none;
+}
+
+/* Main centered column */
+.page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 2.75rem;
+}
+
+/* ==========================================================================
+   Subtle Top Section Nav
+   ========================================================================== */
+
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.15rem;
+  margin-bottom: 1.35rem;
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.top-nav a {
+  color: var(--text-muted);
+  padding: 0.22rem 0.45rem;
+  border-radius: var(--radius-sm);
+}
+
+.top-nav a:hover {
+  color: var(--teal-ink);
+  background-color: var(--teal-bg);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   1. Centered Hero / Bio
+   ========================================================================== */
+
+.hero {
+  text-align: center;
+  padding: 2.35rem 2.25rem 2.15rem;
+  background: linear-gradient(135deg, #effcf9 0%, #f5f1fe 52%, #edf5ff 100%);
+  border: 1px solid #dde6f0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.hero-photo {
+  width: 124px;
+  height: 124px;
+  margin: 0 auto 1.1rem;
+}
+
+.hero-photo img {
+  width: 124px;
+  height: 124px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+}
+
+.hero-name {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-heading);
+  font-size: 2.45rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--text-heading);
+}
+
+.hero-subtitle {
+  margin: 0 auto 1.25rem;
+  max-width: 640px;
+  font-family: var(--font-heading);
+  font-size: 0.99rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.bio-text {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.bio-text p {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.72;
+  color: var(--text-body);
+  text-wrap: pretty;
+}
+
+.bio-text code {
+  background-color: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(203, 213, 225, 0.65);
+}
+
+/* Centered profile link pills */
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.45rem;
+}
+
+.profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.44rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--text-heading);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.profile-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  text-decoration: none;
+}
+
+.profile-link--teal:hover {
+  background-color: var(--teal-bg);
+  border-color: var(--teal-border);
+  color: var(--teal-ink);
+}
+
+.profile-link--lavender:hover {
+  background-color: var(--lavender-bg);
+  border-color: var(--lavender-border);
+  color: var(--lavender-ink);
+}
+
+.profile-link--sky:hover {
+  background-color: var(--sky-bg);
+  border-color: var(--sky-border);
+  color: var(--sky-ink);
+}
+
+.profile-link--rose:hover {
+  background-color: var(--rose-bg);
+  border-color: var(--rose-border);
+  color: var(--rose-ink);
+}
+
+.profile-link--peach:hover {
+  background-color: var(--peach-bg);
+  border-color: var(--peach-border);
+  color: var(--peach-ink);
+}
+
+.profile-link .icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Shared Section Layout & Headings
+   ========================================================================== */
+
+.section {
+  padding-top: 2.15rem;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.1rem;
+}
+
+.section-heading::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border) 0%, transparent 100%);
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.26rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-heading);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.section-title::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal-ink), #7c66d4);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Pastel Badges & Pills Utility
+   ========================================================================== */
+
+.badge--teal {
+  color: var(--teal-ink);
+  background-color: var(--teal-bg);
+  border-color: var(--teal-border);
+}
+
+.badge--lavender {
+  color: var(--lavender-ink);
+  background-color: var(--lavender-bg);
+  border-color: var(--lavender-border);
+}
+
+.badge--sky {
+  color: var(--sky-ink);
+  background-color: var(--sky-bg);
+  border-color: var(--sky-border);
+}
+
+.badge--rose {
+  color: var(--rose-ink);
+  background-color: var(--rose-bg);
+  border-color: var(--rose-border);
+}
+
+.badge--peach {
+  color: var(--peach-ink);
+  background-color: var(--peach-bg);
+  border-color: var(--peach-border);
+}
+
+/* ==========================================================================
+   2. Research Interests
+   ========================================================================== */
+
+.interest-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.interest-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.88rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.pill--teal {
+  background-color: var(--teal-bg);
+  border-color: var(--teal-border);
+  color: var(--teal-ink);
+}
+
+.pill--lavender {
+  background-color: var(--lavender-bg);
+  border-color: var(--lavender-border);
+  color: var(--lavender-ink);
+}
+
+.pill--sky {
+  background-color: var(--sky-bg);
+  border-color: var(--sky-border);
+  color: var(--sky-ink);
+}
+
+.pill--rose {
+  background-color: var(--rose-bg);
+  border-color: var(--rose-border);
+  color: var(--rose-ink);
+}
+
+.pill--peach {
+  background-color: var(--peach-bg);
+  border-color: var(--peach-border);
+  color: var(--peach-ink);
+}
+
+/* ==========================================================================
+   3. Publications & Preprints
+   ========================================================================== */
+
+.pub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.pub-card {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 1.3rem;
+  align-items: start;
+  padding: 1.25rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.pub-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.pub-card--teal {
+  border-left-color: #2aa69a;
+}
+
+.pub-card--lavender {
+  border-left-color: #9e86e6;
+}
+
+.pub-card--peach {
+  border-left-color: #e6a85c;
+}
+
+.pub-card--sky {
+  border-left-color: #69a9e8;
+}
+
+.pub-card--compact {
+  grid-template-columns: 1fr;
+  padding: 1.05rem 1.25rem;
+}
+
+.pub-card--compact .pub-summary {
+  margin-bottom: 0;
+}
+
+.pub-thumb-link {
+  display: block;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background-color: var(--surface-soft);
+}
+
+.pub-thumb-link:hover {
+  border-color: var(--border-strong);
+}
+
+.pub-thumb {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.pub-meta-top {
+  margin-bottom: 0.4rem;
+}
+
+.venue-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0.18rem 0.62rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+}
+
+.pub-title {
+  margin: 0 0 0.32rem;
+  font-family: var(--font-heading);
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.36;
+  color: var(--text-heading);
+}
+
+.pub-title a {
+  color: var(--text-heading);
+}
+
+.pub-title a:hover {
+  color: var(--link-blue);
+}
+
+.pub-authors {
+  margin: 0 0 0.55rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.author-note {
+  color: var(--text-subtle);
+  font-size: 0.84rem;
+}
+
+.pub-summary {
+  margin: 0 0 0.8rem;
+  font-size: 0.93rem;
+  line-height: 1.64;
+  color: var(--text-body);
+}
+
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface-soft);
+  color: var(--link-blue);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.pill-link:hover {
+  border-color: var(--teal-border);
+  background-color: var(--teal-bg);
+  color: var(--teal-ink);
+  text-decoration: none;
+}
+
+.pill-link--sm {
+  padding: 0.18rem 0.6rem;
+  font-size: 0.79rem;
+}
+
+/* ==========================================================================
+   4. Research Fellowships & Experience
+   ========================================================================== */
+
+.exp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.exp-item {
+  padding: 1rem 1.2rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.exp-item--teal {
+  border-left-color: #2aa69a;
+}
+
+.exp-item--lavender {
+  border-left-color: #9e86e6;
+}
+
+.exp-item--sky {
+  border-left-color: #69a9e8;
+}
+
+.exp-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  margin-bottom: 0.38rem;
+}
+
+.exp-org {
+  font-family: var(--font-heading);
+  font-size: 1.01rem;
+  color: var(--text-heading);
+  margin-right: 0.45rem;
+}
+
+.exp-role {
+  display: inline-block;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.exp-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: var(--text-body);
+}
+
+/* ==========================================================================
+   5. Achievements (3-Column Pastel Card Grid)
+   ========================================================================== */
+
+.achieve-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.achieve-card {
+  padding: 1.05rem 1.15rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.achieve-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.achieve-card--peach {
+  border-top-color: #ecc07b;
+}
+
+.achieve-card--teal {
+  border-top-color: #5cc4b8;
+}
+
+.achieve-card--lavender {
+  border-top-color: #b49ef0;
+}
+
+.achieve-title {
+  margin: 0 0 0.7rem;
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+
+.achieve-tag {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.22rem 0.68rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+}
+
+.achieve-list {
+  margin: 0;
+  padding-left: 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.89rem;
+  line-height: 1.52;
+  color: var(--text-body);
+}
+
+.achieve-list li::marker {
+  color: var(--text-subtle);
+}
+
+/* ==========================================================================
+   6. Education
+   ========================================================================== */
+
+.edu-card {
+  padding: 1.15rem 1.3rem;
+  background: linear-gradient(135deg, #ffffff 0%, #f9f8ff 100%);
+  border: 1px solid var(--border);
+  border-left: 4px solid #9e86e6;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.edu-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.55rem 1rem;
+  margin-bottom: 0.55rem;
+}
+
+.edu-school {
+  margin: 0 0 0.18rem;
+  font-family: var(--font-heading);
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.edu-degree {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--text-muted);
+}
+
+.edu-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.edu-extra {
+  margin: 0;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.date-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  padding: 0.14rem 0.58rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   7. Minimal Footer
+   ========================================================================== */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 2.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+  color: var(--text-subtle);
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer a {
+  color: var(--text-muted);
+}
+
+.footer a:hover {
+  color: var(--teal-ink);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 720px) {
+  .page {
+    padding: 1.15rem 1rem 2rem;
+  }
+
+  .hero {
+    padding: 1.75rem 1.2rem 1.6rem;
+    border-radius: var(--radius-md);
+  }
+
+  .hero-name {
+    font-size: 1.95rem;
+  }
+
+  .pub-card {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .pub-thumb-link {
+    max-width: 270px;
+  }
+
+  .achieve-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Clean Print Styles
+   ========================================================================== */
+
+@media print {
+  body {
+    font-size: 10pt;
+    line-height: 1.45;
+    color: #000000;
+    background: #ffffff;
+  }
+
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .skip-link,
+  .top-nav {
+    display: none;
+  }
+
+  .print-only-url {
+    display: inline;
+    font-family: var(--font-mono);
+    font-size: 8.5pt;
+    color: #334155;
+  }
+
+  .hero {
+    padding: 1rem 1.2rem;
+    box-shadow: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .section {
+    padding-top: 1rem;
+  }
+
+  .pub-card,
+  .exp-item,
+  .achieve-card,
+  .edu-card {
+    break-inside: avoid;
+    box-shadow: none;
+    padding: 0.7rem 0.85rem;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .pub-card {
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .pub-card--compact {
+    grid-template-columns: 1fr;
+  }
+
+  .venue-badge,
+  .date-tag,
+  .interest-pill,
+  .achieve-tag,
+  .profile-link {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  a {
+    color: #0f172a;
+    text-decoration: none;
+  }
+
+  .pub-links a::after {
+    content: ' (' attr(href) ')';
+    font-family: var(--font-mono);
+    font-size: 7.5pt;
+    color: #475569;
+    word-break: break-all;
+  }
+
+  .pub-links {
+    flex-direction: column;
+    gap: 0.18rem;
+  }
+
+  .pill-link {
+    border: none;
+    padding: 0;
+    background: none;
+  }
+
+  .footer {
+    margin-top: 1rem;
+    padding-top: 0.6rem;
+  }
+}
